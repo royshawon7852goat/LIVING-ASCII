@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>LIVING ASCII — Where Pixels Become Art</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Main Interactive ASCII Artwork Stage -->
+    <main class="stage" id="stage" aria-label="Interactive ASCII artwork canvas">
+      <canvas id="ascii-canvas" class="ascii-canvas" role="img" aria-label="Living ASCII Portrait"></canvas>
+
+      <!-- Cinematic Launch Title Overlay -->
+      <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+        <div class="intro-inner">
+          <h1 class="intro-title">LIVING ASCII</h1>
+          <p class="intro-tagline">Where Pixels Become Art.</p>
+        </div>
+      </div>
+
+      <!-- Subtle Top-Left Installation Status -->
+      <header class="status-bar ui-chrome" id="status-bar">
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">LIVING ASCII</span>
+        </div>
+        <div class="status-meta" id="status-meta">
+          <span class="mode-badge" id="status-mode">CREATE</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span id="status-source">Chiaroscuro I</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span id="status-grid">—</span>
+        </div>
+      </header>
+
+      <!-- Collapsible Settings & Studio Drawer -->
+      <aside
+        id="settings-drawer"
+        class="settings-drawer ui-chrome"
+        hidden
+        aria-label="Artwork and rendering settings"
+      >
+        <div class="drawer-header">
+          <div class="drawer-heading">
+            <span class="drawer-eyebrow" id="drawer-mode-label">Create Studio</span>
+            <h2 class="drawer-title">Parameters</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            id="btn-close-settings"
+            aria-label="Close settings panel"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-body" id="drawer-body">
+          <!-- Experience Mode: Live Media & Camera Controls -->
+          <details class="settings-group" id="group-experience" open>
+            <summary class="group-summary">
+              <span>Experience &amp; Live Media</span>
+              <span class="summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="group-content">
+              <div class="media-mode-grid">
+                <button type="button" class="media-chip is-active" id="btn-source-portrait" data-source-btn="portrait">
+                  Portrait
+                </button>
+                <button type="button" class="media-chip" id="btn-source-webcam" data-source-btn="webcam">
+                  Webcam
+                </button>
+                <button type="button" class="media-chip" id="btn-source-video" data-source-btn="video">
+                  Video
+                </button>
+                <button type="button" class="media-chip" id="btn-source-gif" data-source-btn="gif">
+                  GIF
+                </button>
+              </div>
+
+              <!-- Webcam Controls -->
+              <div class="media-subpanel" id="panel-webcam" hidden>
+                <div class="inline-actions">
+                  <button type="button" class="btn-secondary" id="btn-webcam-toggle">Start Camera</button>
+                  <button type="button" class="btn-secondary" id="btn-webcam-mirror">Mirror: On</button>
+                </div>
+              </div>
+
+              <!-- Video / GIF Playback Controls -->
+              <div class="media-subpanel" id="panel-playback" hidden>
+                <div class="playback-top">
+                  <button type="button" class="btn-secondary" id="btn-media-play">Pause</button>
+                  <span class="control-val" id="val-media-time">0:00 / 0:00</span>
+                </div>
+                <input type="range" id="ctrl-media-seek" min="0" max="100" step="0.1" value="0" aria-label="Media timeline" />
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="ctrl-media-rate">Playback Speed</label>
+                    <span class="control-val" id="val-media-rate">1.0×</span>
+                  </div>
+                  <input type="range" id="ctrl-media-rate" min="0.25" max="2.0" step="0.25" value="1" />
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Built-In Portraits & Upload Section -->
+          <details class="settings-group" id="group-portraits" open>
+            <summary class="group-summary">
+              <span>Built-in Portraits &amp; Source</span>
+              <span class="summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="group-content">
+              <div class="portrait-grid" id="portrait-gallery" role="list" aria-label="Built-in portraits"></div>
+              <div class="inline-actions">
+                <button type="button" class="btn-secondary" id="drawer-upload-btn">
+                  Upload Photo
+                </button>
+                <button type="button" class="btn-secondary" id="drawer-reset-view-btn">
+                  Reset View
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Rendering Parameters -->
+          <details class="settings-group" open>
+            <summary class="group-summary">
+              <span>Rendering</span>
+              <span class="summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="group-content">
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-font-size">Character Size</label>
+                  <span class="control-val" id="val-font-size">11px</span>
+                </div>
+                <input type="range" id="ctrl-font-size" min="6" max="24" step="1" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-char-spacing">Character Spacing</label>
+                  <span class="control-val" id="val-char-spacing">0px</span>
+                </div>
+                <input type="range" id="ctrl-char-spacing" min="-2" max="6" step="0.5" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-density">Grid Density</label>
+                  <span class="control-val" id="val-density">150 cols</span>
+                </div>
+                <input type="range" id="ctrl-density" min="40" max="240" step="2" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-brightness">Brightness</label>
+                  <span class="control-val" id="val-brightness">+4</span>
+                </div>
+                <input type="range" id="ctrl-brightness" min="-60" max="60" step="1" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-contrast">Contrast</label>
+                  <span class="control-val" id="val-contrast">+6</span>
+                </div>
+                <input type="range" id="ctrl-contrast" min="-60" max="60" step="1" />
+              </div>
+
+              <label class="toggle-row" for="ctrl-invert">
+                <span>Invert Luminance</span>
+                <input type="checkbox" id="ctrl-invert" class="toggle-input" />
+              </label>
+            </div>
+          </details>
+
+          <!-- Animation Parameters -->
+          <details class="settings-group" open>
+            <summary class="group-summary">
+              <span>Animation</span>
+              <span class="summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="group-content">
+              <label class="toggle-row" for="ctrl-anim-enabled">
+                <span>Living Animation</span>
+                <input type="checkbox" id="ctrl-anim-enabled" class="toggle-input" />
+              </label>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-reveal-duration">Reveal Duration</label>
+                  <span class="control-val" id="val-reveal-duration">3.5s</span>
+                </div>
+                <input type="range" id="ctrl-reveal-duration" min="0.8" max="8.0" step="0.1" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-anim-speed">Animation Speed</label>
+                  <span class="control-val" id="val-anim-speed">1.0×</span>
+                </div>
+                <input type="range" id="ctrl-anim-speed" min="0.2" max="2.5" step="0.1" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-shimmer">Shimmer Intensity</label>
+                  <span class="control-val" id="val-shimmer">45%</span>
+                </div>
+                <input type="range" id="ctrl-shimmer" min="0" max="1" step="0.05" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-breathing">Breathing Intensity</label>
+                  <span class="control-val" id="val-breathing">35%</span>
+                </div>
+                <input type="range" id="ctrl-breathing" min="0" max="1" step="0.05" />
+              </div>
+            </div>
+          </details>
+
+          <!-- Appearance Parameters -->
+          <details class="settings-group" open>
+            <summary class="group-summary">
+              <span>Appearance</span>
+              <span class="summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="group-content">
+              <div class="control-row">
+                <label class="select-label" for="ctrl-charset">Character Set</label>
+                <select id="ctrl-charset" class="select-control"></select>
+              </div>
+
+              <div class="control-row" id="custom-charset-row" hidden>
+                <label class="select-label" for="ctrl-custom-chars">Custom Ramp (Dark → Bright)</label>
+                <input
+                  type="text"
+                  id="ctrl-custom-chars"
+                  class="text-input"
+                  placeholder=" .:+*oO#@"
+                  maxlength="128"
+                />
+              </div>
+
+              <div class="control-row">
+                <label class="select-label" for="ctrl-colour-mode">Colour Palette</label>
+                <select id="ctrl-colour-mode" class="select-control"></select>
+              </div>
+
+              <div class="control-row inline-picker-row" id="custom-colour-row" hidden>
+                <label class="select-label" for="ctrl-custom-colour">Custom Ink Colour</label>
+                <input type="color" id="ctrl-custom-colour" class="color-input" />
+              </div>
+
+              <div class="control-row inline-picker-row">
+                <label class="select-label" for="ctrl-bg-colour">Background Colour</label>
+                <div class="bg-presets-row">
+                  <div class="bg-swatches" id="bg-swatches"></div>
+                  <input type="color" id="ctrl-bg-colour" class="color-input" aria-label="Custom background colour" />
+                </div>
+              </div>
+
+              <div class="control-row">
+                <label class="select-label" for="ctrl-font">Font Selection</label>
+                <select id="ctrl-font" class="select-control"></select>
+              </div>
+            </div>
+          </details>
+
+          <!-- Interaction Parameters -->
+          <details class="settings-group">
+            <summary class="group-summary">
+              <span>Interactions</span>
+              <span class="summary-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="group-content">
+              <label class="toggle-row" for="ctrl-mouse-toggle">
+                <span>Cursor Illumination &amp; Shift</span>
+                <input type="checkbox" id="ctrl-mouse-toggle" class="toggle-input" />
+              </label>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-cursor-intensity">Cursor Effect Intensity</label>
+                  <span class="control-val" id="val-cursor-intensity">65%</span>
+                </div>
+                <input type="range" id="ctrl-cursor-intensity" min="0" max="1" step="0.05" />
+              </div>
+
+              <div class="control-row">
+                <div class="control-label">
+                  <label for="ctrl-zoom-sensitivity">Zoom Sensitivity</label>
+                  <span class="control-val" id="val-zoom-sensitivity">1.0×</span>
+                </div>
+                <input type="range" id="ctrl-zoom-sensitivity" min="0.3" max="2.0" step="0.1" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn-reset" id="btn-reset-defaults">
+            Reset to Default
+          </button>
+        </div>
+      </aside>
+
+      <!-- Drag-and-Drop Overlay -->
+      <div id="drop-overlay" class="drop-overlay" hidden>
+        <div class="drop-frame">
+          <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <p class="drop-title">Drop Artwork Source</p>
+          <p class="drop-subtitle">PNG, JPG, WebP, GIF, or Video</p>
+        </div>
+      </div>
+
+      <!-- Error / Feedback Toast Stack -->
+      <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+      <!-- Hidden File Inputs -->
+      <input
+        type="file"
+        id="file-input"
+        accept="image/*,video/*,.gif,.mp4,.webm,.mov,.ogv"
+        hidden
+        aria-label="Upload image, GIF, or video file"
+      />
+      <input
+        type="file"
+        id="video-input"
+        accept="video/*,.mp4,.webm,.mov,.ogv"
+        hidden
+        aria-label="Upload video file"
+      />
+      <input
+        type="file"
+        id="gif-input"
+        accept="image/gif,.gif"
+        hidden
+        aria-label="Upload GIF file"
+      />
+
+      <!-- Colour Palette Quick Popover -->
+      <div id="colour-popover" class="floating-popover ui-chrome" hidden role="dialog" aria-label="Colour Modes">
+        <div class="popover-header">
+          <span class="popover-title">Colour Mode</span>
+        </div>
+        <div class="colour-list" id="popover-colour-list"></div>
+      </div>
+
+      <!-- Export Modal -->
+      <div id="export-modal" class="export-modal ui-chrome" hidden role="dialog" aria-modal="true" aria-label="Export ASCII Artwork">
+        <div class="export-card">
+          <div class="drawer-header">
+            <div class="drawer-heading">
+              <span class="drawer-eyebrow">Export Suite</span>
+              <h2 class="drawer-title">Save &amp; Capture Artwork</h2>
+            </div>
+            <button type="button" class="icon-btn" id="btn-close-export" aria-label="Close export modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="export-body">
+            <p class="export-note">
+              Exports preserve your active character ramp, spacing, brightness, contrast, background, and colour mode.
+            </p>
+
+            <div class="export-grid">
+              <button type="button" class="export-action" id="exp-png-hd">
+                <span class="export-action-title">PNG Artwork</span>
+                <span class="export-action-sub">Crisp HD render (1920px)</span>
+              </button>
+              <button type="button" class="export-action" id="exp-png-4k">
+                <span class="export-action-title">High-Res PNG</span>
+                <span class="export-action-sub">Gallery print scale (3840px)</span>
+              </button>
+              <button type="button" class="export-action" id="exp-screenshot">
+                <span class="export-action-title">Capture Screenshot</span>
+                <span class="export-action-sub">Exact current viewport view</span>
+              </button>
+              <button type="button" class="export-action" id="exp-txt">
+                <span class="export-action-title">Plain Text (.txt)</span>
+                <span class="export-action-sub">Raw ASCII character grid</span>
+              </button>
+            </div>
+
+            <div class="export-gif-box">
+              <div class="export-gif-head">
+                <div>
+                  <span class="export-action-title">Animated GIF (.gif)</span>
+                  <span class="export-action-sub">Self-contained loop with current style</span>
+                </div>
+                <select id="exp-gif-style" class="select-control select-compact" aria-label="GIF animation style">
+                  <option value="living">Living Loop</option>
+                  <option value="reveal">Reveal Cascade</option>
+                </select>
+              </div>
+
+              <div class="export-gif-actions">
+                <button type="button" class="btn-secondary" id="exp-gif-btn">Generate GIF</button>
+                <button type="button" class="btn-secondary" id="exp-copy-txt">Copy ASCII Text</button>
+              </div>
+
+              <div class="gif-progress" id="gif-progress-wrap" hidden>
+                <div class="gif-progress-bar"><div class="gif-progress-fill" id="gif-progress-fill"></div></div>
+                <div class="gif-progress-meta">
+                  <span id="gif-progress-text">Encoding…</span>
+                  <button type="button" class="link-cancel" id="exp-gif-cancel">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-Hiding Floating Bottom Toolbar -->
+      <nav class="floating-toolbar ui-chrome" id="floating-toolbar" aria-label="Canvas controls">
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-upload"
+          data-tooltip="Upload Image"
+          aria-label="Upload Image"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span class="btn-label">Upload</span>
+        </button>
+
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-replay"
+          data-tooltip="Replay Reveal (Space)"
+          aria-label="Replay Reveal"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="btn-label">Replay</span>
+        </button>
+
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-colour"
+          data-tooltip="Colour Mode (C)"
+          aria-label="Colour Mode"
+          aria-expanded="false"
+        >
+          <span class="colour-dot-indicator" id="toolbar-colour-dot" aria-hidden="true"></span>
+          <span class="btn-label">Colour</span>
+        </button>
+
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-settings"
+          data-tooltip="Settings Panel (S)"
+          aria-label="Settings Panel"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+            <circle cx="9" cy="7" r="2" fill="#000" />
+            <circle cx="16" cy="12" r="2" fill="#000" />
+            <circle cx="11" cy="17" r="2" fill="#000" />
+          </svg>
+          <span class="btn-label">Settings</span>
+        </button>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-create"
+          data-tooltip="Create Mode (1)"
+          aria-label="Create Mode"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span class="btn-label">Create</span>
+        </button>
+
+        <button
+          type="button"
+          class="toolbar-btn is-active"
+          id="btn-experience"
+          data-tooltip="Experience Mode (2)"
+          aria-label="Experience Mode"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 3 14.5 9.5 21 12 14.5 14.5 12 21 9.5 14.5 3 12 9.5 9.5 12 3" />
+          </svg>
+          <span class="btn-label">Experience</span>
+        </button>
+
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-export"
+          data-tooltip="Export Artwork (E / 3)"
+          aria-label="Export Artwork"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="btn-label">Export</span>
+        </button>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="toolbar-btn"
+          id="btn-fullscreen"
+          data-tooltip="Fullscreen (F)"
+          aria-label="Toggle Fullscreen"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+          <span class="btn-label">Fullscreen</span>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Data & Assets -->
+  <script defer src="data/characterSets.js"></script>
+  <script defer src="assets/portraits/portraitsData.js"></script>
+  <!-- Core Engine Modules -->
+  <script defer src="js/imageProcessor.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/animation.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/export.js"></script>
+  <script defer src="js/controls.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

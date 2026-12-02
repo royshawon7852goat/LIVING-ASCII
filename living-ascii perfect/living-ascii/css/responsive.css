@@ -1,0 +1,95 @@
+/* LIVING ASCII — Responsive Adaptations (Desktop, Laptop, Tablet, Mobile) */
+
+@media (max-width: 768px) {
+  .status-bar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    justify-content: space-between;
+    padding: 7px 12px;
+  }
+
+  .brand-name {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .status-meta {
+    font-size: 10px;
+    padding-left: 10px;
+  }
+
+  .floating-toolbar {
+    bottom: 14px;
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 5px;
+    gap: 2px;
+  }
+
+  .floating-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toolbar-btn {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .toolbar-btn[data-tooltip]::after {
+    display: none;
+  }
+
+  .toast-container {
+    top: 62px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+  }
+
+  .settings-drawer {
+    top: auto;
+    right: 10px;
+    left: 10px;
+    bottom: 66px;
+    width: auto;
+    max-height: 68dvh;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolbar-btn .btn-label {
+    display: none;
+  }
+
+  .toolbar-btn {
+    width: 38px;
+    padding: 0;
+  }
+
+  .status-meta {
+    display: none;
+  }
+
+  .portrait-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .export-grid,
+  .export-gif-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .export-gif-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+  }
+}

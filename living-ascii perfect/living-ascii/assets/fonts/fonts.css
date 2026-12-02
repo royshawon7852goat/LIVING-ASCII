@@ -1,0 +1,13 @@
+/* LIVING ASCII — Typography & Font Presets
+ * Uses high-craft local/system monospace fonts with zero external network dependencies,
+ * ensuring the application renders identically offline and when opened via file://.
+ */
+
+:root {
+  --font-ui: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono-jetbrains: 'JetBrains Mono', 'Cascadia Mono', 'SF Mono', 'Consolas', 'Courier New', monospace;
+  --font-mono-cascadia: 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'SF Mono', monospace;
+  --font-mono-consolas: 'Consolas', 'Menlo', 'Monaco', 'Liberation Mono', monospace;
+  --font-mono-courier: 'Courier Prime', 'Courier New', 'Nimbus Mono PS', monospace;
+  --font-mono-system: ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
